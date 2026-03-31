@@ -1,0 +1,22 @@
+D:\FSD5D7\myapp\Fetchdata.jsximport { useEffect ,useState } from "react";
+function FetchData(){
+    const[users,setUsers]= useState([]);
+    useEffect((=>{
+        fetch("https://jsonplaceholder.typicode.com/users")
+        .then(res=>res.json())
+        .then(data=>setUsers(data));
+    },[]);
+    return (
+        <div>
+            <h2>User List</h2>
+            <ul>
+                {users.map(user=>(
+                    <li key ={user.id}>
+                        <p>{user.name}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
+}
+export default FetchData;
